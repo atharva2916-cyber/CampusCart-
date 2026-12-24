@@ -1,0 +1,26 @@
+digraph CampusCart {
+  graph [rankdir=TB, bgcolor="#faf8f1", pad=0.24, nodesep=0.37, ranksep=0.52, fontname="DejaVu Sans", labelloc=t, label="CAMPUSCART V2.1  |  ML-ENHANCED SYSTEM ARCHITECTURE", fontsize=21, fontcolor="#193e30", splines=polyline];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#c6d1c1", fillcolor="#ffffff", fontcolor="#19352c", margin="0.22,0.14"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#59756a", fontcolor="#34584b", arrowsize=0.72];
+  student [label="STUDENT / SAMPLE USER\nResponsive browser + installable PWA", fillcolor="#193e30", color="#193e30", fontcolor="white"];
+  ui [label="REACT + TYPESCRIPT / VINEXT\nDiscovery · Listings · Orders · Student pass\nImage preview · Trained ranking · Grounded assistant", fillcolor="#e6eddf"];
+  modelsbundle [label="BUNDLED ML INFERENCE\nGradient boosting · Logistic regression\nPrice / ranking / advisory triage", fillcolor="#efe4ca",color="#d4bf8e"];
+  auth [label="AUTHENTICATION\nHosted identity headers /\nlocal mock account (dev only)"];
+  api [label="CLOUDFLARE WORKER\nGET / POST /api/workspace\nAuthentication · validation · state transitions", fillcolor="#e6eddf"];
+  db [label="D1 / SQLITE + DRIZZLE\nworkspaces: user_id, state, updated_at\nSample profile · listings · orders · roster fingerprints", fillcolor="#efe4ca", color="#d4bf8e"];
+  seed [label="ILLUSTRATIVE SEED CATALOGUE\nStatic sample listings + images"];
+  lab [label="OPTIONAL LOCAL FASTAPI LAB\n127.0.0.1:8788\nIn-memory experimental screening / chat", fillcolor="#f2eadb", color="#d4bf8e"];
+  models [label="PRETRAINED IMAGE / FACE CLASSIFIERS\nPyTorch · Transformers · OpenCV"];
+  ollama [label="OPTIONAL OLLAMA\n127.0.0.1:11434\nLlama 3.1"];
+  student -> ui [label="uses"];
+  modelsbundle -> ui [label="local predictions"];
+  ui -> api [label="authenticated JSON request"];
+  auth -> api [label="account identity"];
+  seed -> ui [label="sample inventory"];
+  api -> db [label="read / update only own workspace", dir=both];
+  ui -> lab [style=dashed, label="opt-in; synthetic images / questions"];
+  lab -> models [style=dashed];
+  lab -> ollama [style=dashed];
+  {rank=same; auth; api; lab}
+  {rank=same; db; models; ollama}
+}

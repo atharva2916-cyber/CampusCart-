@@ -1,0 +1,126 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+# Keep authored Yarn tooling if the project adopts Yarn.
+/.yarn/*
+!/.yarn/patches/
+!/.yarn/plugins/
+!/.yarn/releases/
+!/.yarn/versions/
+
+# Generated builds and framework state
+/dist/
+/.next/
+/.vinext/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+/coverage/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and keys
+.env*
+.dev.vars*
+*.pem
+
+# Checkout-local tool state
+/.wrangler/
+/.sites-runtime/
+
+# Workspace scaffolding and publication archives
+/.agents/
+/.codex/
+/outputs/
+/work/
+
+# OS metadata
+.DS_Store
+
+# Optional local AI service
+ai_service/.venv/
+ai_service/__pycache__/
+
+# Credentials and signing material (never publish)
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.credentials
+credentials*.json
+service-account*.json
+secrets*.json
+/secrets/
+private_keys/
+*.token
+.netrc
+
+# Local databases, persistent accounts, exports and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.bak
+*.backup
+/data/
+/storage/
+/exports/
+/backups/
+/uploads/
+/private/
+/local-data/
+**/student-records/
+**/student_records/
+**/student-ids/
+**/student_ids/
+**/id-cards/
+**/id_cards/
+**/rosters/
+**/private-uploads/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.ndjson
+*.jsonl
+
+# Python environments, model weights and caches
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.ckpt
+/ai_service/models/
+
+# Editor, local runtime and diagnostic files
+.idea/
+.vscode/
+*.swp
+*.log
+
+# Explicitly permitted, generated fictional research datasets (never real records)
+!/ml/data/synthetic_price.csv
+!/ml/data/synthetic_ranking.csv
+!/ml/data/synthetic_anomaly.csv
+/.ml-venv/
+.ipynb_checkpoints/

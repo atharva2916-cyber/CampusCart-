@@ -1,0 +1,82 @@
+{
+  "version": "2.1.0-synthetic-benchmark",
+  "data_kind": "synthetic only",
+  "seed": 42,
+  "libraries": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "dataset_sha256": {
+    "synthetic_price.csv": "672bcfb765118a6b0a7aee86cf03482ccf3f9783ca1aaf2e58cb30d2a5c3094c",
+    "synthetic_ranking.csv": "dbec0e1f64f2d1a2143587e22e45e7114a271f248b5061481e8877bd199c0f28",
+    "synthetic_anomaly.csv": "137a20e2da649b7fd73f8dee06ee5f19e292efc7f4aab3fd2ab8219958ac3693"
+  },
+  "price": {
+    "train": 5040,
+    "calibration": 1080,
+    "test": 1080,
+    "baseline": {
+      "mae_inr": 394.774533,
+      "rmse_inr": 987.152912,
+      "r2": 0.911548
+    },
+    "trained": {
+      "mae_inr": 202.417995,
+      "rmse_inr": 445.047641,
+      "r2": 0.982022
+    },
+    "interval_target": 0.9,
+    "test_interval_coverage": 0.885185,
+    "buy": {
+      "mae_inr": 258.715178,
+      "rmse_inr": 517.578025,
+      "r2": 0.980572
+    },
+    "rent": {
+      "mae_inr": 54.685119,
+      "rmse_inr": 121.858529,
+      "r2": 0.935948
+    }
+  },
+  "ranking": {
+    "train_users": 675,
+    "test_users": 225,
+    "train_rows": 9450,
+    "test_rows": 3150,
+    "baseline": {
+      "roc_auc": 0.743623,
+      "ndcg_at_5": 0.658114,
+      "mrr": 0.846703,
+      "positive_test_users": 223
+    },
+    "trained": {
+      "roc_auc": 0.812658,
+      "ndcg_at_5": 0.750299,
+      "mrr": 0.900972,
+      "positive_test_users": 223
+    }
+  },
+  "anomaly": {
+    "train": 4200,
+    "validation": 900,
+    "test": 900,
+    "prevalence": 0.154444,
+    "baseline": {
+      "average_precision": 0.682884,
+      "roc_auc": 0.811877,
+      "precision": 0.655738,
+      "recall": 0.57554,
+      "f1": 0.613027,
+      "threshold": 0.5
+    },
+    "trained": {
+      "average_precision": 0.748604,
+      "roc_auc": 0.890441,
+      "precision": 0.795918,
+      "recall": 0.561151,
+      "f1": 0.658228,
+      "threshold": 0.425
+    }
+  }
+}
